@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sarthi Climate Coach Design System - Hopeful & Empowering */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --primary: 158 69% 25%;          /* Deep Forest Green #0B6E4F */
+    --primary-foreground: 158 60% 95%;
+    --primary-glow: 158 55% 45%;
+    
+    /* Accent & Action Colors */
+    --accent: 32 89% 62%;            /* Warm Saffron #F6A34A */
+    --accent-foreground: 32 15% 15%;
+    --accent-glow: 32 75% 75%;
+    
+    /* Background System */
+    --background: 102 45% 98%;       /* Soft Off-White #FAFDF9 */
+    --foreground: 219 14% 16%;       /* Deep Neutral #1F2937 */
+    
+    /* Surface & Cards */
+    --card: 0 0% 100%;               /* Pure White */
+    --card-foreground: 219 14% 16%;
+    --card-glow: 158 35% 96%;
+    
+    /* Secondary & Muted */
+    --secondary: 158 25% 94%;
+    --secondary-foreground: 158 25% 25%;
+    --muted: 220 5% 93%;
+    --muted-foreground: 220 9% 42%;  /* #6B7280 */
+    
+    /* Alerts & Status */
+    --destructive: 0 65% 58%;        /* Alert Red #E44C4C */
+    --destructive-foreground: 0 85% 97%;
+    --warning: 45 95% 58%;           /* Warning Amber */
+    --warning-foreground: 45 15% 15%;
+    --success: 158 69% 25%;          /* Success = Primary */
+    --success-foreground: 158 60% 95%;
+    
+    /* Interactive Elements */
+    --border: 220 13% 88%;
+    --input: 220 13% 91%;
+    --ring: 158 69% 45%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 219 14% 16%;
+
+    
+    /* Design Tokens */
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --radius-lg: 1rem;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-glow)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--primary-glow)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--card-glow)));
+    
+    /* Shadows */
+    --shadow-card: 0 4px 12px -2px hsl(var(--primary) / 0.08);
+    --shadow-accent: 0 8px 25px -8px hsl(var(--accent) / 0.3);
+    --shadow-glow: 0 0 30px -5px hsl(var(--primary-glow) / 0.2);
+    
+    /* Animation Timings */
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 350ms;
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Dark mode inherits the same brand colors but with adjusted backgrounds */
+    --background: 158 15% 8%;
+    --foreground: 158 20% 92%;
+    
+    --card: 158 15% 10%;
+    --card-foreground: 158 20% 92%;
+    --card-glow: 158 20% 14%;
+    
+    --secondary: 158 15% 16%;
+    --secondary-foreground: 158 20% 88%;
+    
+    --muted: 158 10% 18%;
+    --muted-foreground: 158 15% 65%;
+    
+    --border: 158 15% 20%;
+    --input: 158 15% 18%;
+    
+    --popover: 158 15% 10%;
+    --popover-foreground: 158 20% 92%;
+    
+    /* Gradients adjust for dark mode */
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--card-glow)));
+    --shadow-card: 0 4px 12px -2px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Custom scroll styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/20;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+}
+
+@layer components {
+  /* Action Card Variants */
+  .action-card {
+    @apply bg-card border border-border/50 rounded-lg p-4 shadow-sm hover:shadow-md transition-all duration-300;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .action-card.completed {
+    @apply border-success/30 bg-success/5;
+  }
+  
+  /* Status badges */
+  .badge-immediate {
+    @apply bg-accent/10 text-accent border-accent/20;
+  }
+  
+  .badge-weekly {
+    @apply bg-primary/10 text-primary border-primary/20;
+  }
+  
+  .badge-community {
+    @apply bg-purple-100 text-purple-700 border-purple-200;
+  }
+  
+  /* Impact indicators */
+  .impact-positive {
+    @apply text-success font-medium;
+  }
+  
+  .impact-neutral {
+    @apply text-muted-foreground;
+  }
+  
+  /* Animations */
+  .animate-card-in {
+    animation: cardIn var(--duration-normal) var(--ease-smooth);
+  }
+  
+  .animate-success-pulse {
+    animation: successPulse var(--duration-slow) var(--ease-bounce);
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes successPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
